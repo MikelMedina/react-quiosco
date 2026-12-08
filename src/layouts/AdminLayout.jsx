@@ -1,10 +1,18 @@
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 import AdminSidebar from "../components/AdminSidebar";
 import { useAuth } from "../hooks/useAuth";
 
 export default function AdminLayout() {
     
-    useAuth({middleware: 'admin'})
+    // useAuth({middleware: 'admin'})
+
+    const {user, error} = useAuth({middleware: 'admin'})
+    
+    if(error) return <Navigate to={'/'} replace />
+    if (!user) return <p>Comprobando sesión...</p>
+    if(!user.admin) return <Navigate to={'/'} replace />
+ 
+    console.log(user.admin)
 
     return (
         <div className="md:flex ">
