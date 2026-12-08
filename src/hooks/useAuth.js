@@ -26,7 +26,7 @@ export const useAuth = ({middleware, url}) => {
             const {data} = await clienteAxios.post('/api/login', datos)
             localStorage.setItem('AUTH_TOKEN', data.token)
             setErrores([])
-            await mutate() //Vuelve a ejecutar el useSWR y en vez de hacer una llamada al back coge la info de la caché con el nombre de 'api/user/'
+            await mutate() //Vuelve a ejecutar el useSWR y en vez de hacer una llamada al backend coge la info de la caché con el nombre de 'api/user/'
         } catch(error) {
             setErrores(Object.values(error.response.data.errors))
         }

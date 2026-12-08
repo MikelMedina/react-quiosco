@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom"
+import { Navigate, Outlet } from "react-router-dom"
 import Modal from 'react-modal'
 import { ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
@@ -6,6 +6,7 @@ import Sidebar from '../components/Sidebar'
 import Resumen from '../components/Resumen'
 import ModalProducto from "../components/ModalProducto"
 import useQuiosco from "../hooks/useQuiosco"
+import { useAuth } from "../hooks/useAuth"
 
 const customStyles = {
   content: {
@@ -21,11 +22,11 @@ const customStyles = {
 Modal.setAppElement('#root')
 
 export default function Layout() {
-
-
     const { modal } = useQuiosco();
+    const { user, error } = useAuth({ middleware: 'auth' })
 
- 
+    if (error) return <Navigate to="/auth/login" replace />
+    if (!user) return <p className="p-4">Comprobando sesión...</p>
 
     return (
         <>
